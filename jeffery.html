@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Jeffrey Epstein — What He Did & Why It Matters</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,300;1,400&family=IBM+Plex+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --black: #080808;
+      --white: #f5f0eb;
+      --red: #c0202a;
+      --red-dim: #7a1419;
+      --gray: #2a2a2a;
+      --mid: #888;
+      --accent: #e8e0d0;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: 'Source Serif 4', serif;
+      overflow-x: hidden;
+    }
+
+    /* GRAIN */
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 999;
+    }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 4rem 3rem;
+      position: relative;
+      overflow: hidden;
+      background: var(--black);
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 50% at 70% 40%, rgba(192,32,42,0.12) 0%, transparent 60%),
+        radial-gradient(ellipse 40% 60% at 20% 70%, rgba(192,32,42,0.06) 0%, transparent 60%);
+    }
+
+    .hero-lines {
+      position: absolute;
+      inset: 0;
+      background-image: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 59px,
+        rgba(255,255,255,0.02) 60px
+      );
+    }
+
+    .warning-bar {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      background: var(--red);
+      padding: 0.6rem 3rem;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--white);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 900px;
+    }
+
+    .hero-tag {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 1.5rem;
+      animation: fadeIn 1s ease both;
+    }
+
+    .hero-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(5rem, 14vw, 13rem);
+      line-height: 0.85;
+      letter-spacing: 0.02em;
+      color: var(--white);
+      animation: fadeIn 1s ease 0.2s both;
+    }
+
+    .hero-name .struck {
+      position: relative;
+      display: inline-block;
+    }
+
+    .hero-name .struck::after {
+      content: '';
+      position: absolute;
+      left: 0; right: 0;
+      top: 50%;
+      height: 6px;
+      background: var(--red);
+      transform: translateY(-50%) scaleX(0);
+      transform-origin: left;
+      animation: strikethrough 0.8s ease 1.5s forwards;
+    }
+
+    @keyframes strikethrough {
+      to { transform: translateY(-50%) scaleX(1); }
+    }
+
+    .hero-sub {
+      font-size: clamp(1rem, 2vw, 1.4rem);
+      font-style: italic;
+      color: var(--accent);
+      opacity: 0.75;
+      margin-top: 2rem;
+      max-width: 600px;
+      line-height: 1.6;
+      animation: fadeIn 1s ease 0.6s both;
+    }
+
+    .hero-sub strong {
+      color: var(--red);
+      font-style: normal;
+      font-weight: 600;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .scroll-cue {
+      position: absolute;
+      bottom: 2rem;
+      right: 3rem;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.6rem;
+      letter-spacing: 0.3em;
+      color: var(--red);
+      opacity: 0.6;
+      writing-mode: vertical-rl;
+      animation: fadeIn 1s ease 1s both;
+    }
+
+    /* MAIN */
+    main {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 2.5rem 6rem;
+    }
+
+    /* CONDEMNATION BANNER */
+    .condemn-banner {
+      background: var(--red);
+      padding: 2rem 2.5rem;
+      margin: 4rem 0;
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .condemn-banner .icon {
+      font-size: 2rem;
+      flex-shrink: 0;
+    }
+
+    .condemn-banner p {
+      font-size: 1.05rem;
+      font-weight: 600;
+      line-height: 1.6;
+      color: var(--white);
+    }
+
+    /* SECTION */
+    .section-label {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin: 5rem 0 2rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid rgba(192,32,42,0.3);
+    }
+
+    .section-label .num {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.65rem;
+      color: var(--red);
+      letter-spacing: 0.3em;
+    }
+
+    .section-label h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.2rem;
+      letter-spacing: 0.05em;
+      color: var(--white);
+    }
+
+    /* FACT CARDS */
+    .fact-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .fact-item {
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      padding: 2.5rem 0;
+      display: grid;
+      grid-template-columns: 60px 1fr;
+      gap: 1.5rem;
+      align-items: start;
+      opacity: 0;
+      transform: translateX(-20px);
+      transition: all 0.6s ease;
+    }
+
+    .fact-item.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .fact-item:hover {
+      background: rgba(192,32,42,0.04);
+      padding-left: 1rem;
+      padding-right: 1rem;
+      margin: 0 -1rem;
+      border-radius: 2px;
+    }
+
+    .fact-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 3rem;
+      color: var(--red);
+      opacity: 0.35;
+      line-height: 1;
+      padding-top: 0.2rem;
+    }
+
+    .fact-body {}
+
+    .fact-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.6rem;
+      letter-spacing: 0.04em;
+      color: var(--white);
+      margin-bottom: 0.6rem;
+    }
+
+    .fact-text {
+      font-size: 1rem;
+      line-height: 1.75;
+      color: var(--accent);
+      opacity: 0.82;
+      margin-bottom: 1rem;
+    }
+
+    .verdict {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(192,32,42,0.12);
+      border-left: 3px solid var(--red);
+      padding: 0.7rem 1rem;
+      font-size: 0.9rem;
+      font-style: italic;
+      color: #e8a0a4;
+      line-height: 1.5;
+    }
+
+    .verdict::before {
+      content: '';
+      font-style: normal;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    /* STAT ROW */
+    .stat-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: rgba(255,255,255,0.05);
+      margin: 3rem 0;
+    }
+
+    @media (max-width: 700px) {
+      .stat-row { grid-template-columns: repeat(2,1fr); }
+    }
+
+    .stat-cell {
+      background: var(--black);
+      padding: 2rem 1.5rem;
+      text-align: center;
+    }
+
+    .stat-cell .big {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 3rem;
+      color: var(--red);
+      line-height: 1;
+    }
+
+    .stat-cell .label {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--mid);
+      margin-top: 0.5rem;
+    }
+
+    /* PULLQUOTE */
+    .pullquote {
+      margin: 4rem 0;
+      padding: 3rem;
+      border: 1px solid rgba(192,32,42,0.3);
+      position: relative;
+      background: rgba(192,32,42,0.03);
+    }
+
+    .pullquote::before {
+      content: 'REMEMBER';
+      position: absolute;
+      top: -0.8rem;
+      left: 2rem;
+      background: var(--black);
+      padding: 0 0.8rem;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.3em;
+      color: var(--red);
+    }
+
+    .pullquote p {
+      font-size: 1.3rem;
+      font-style: italic;
+      line-height: 1.7;
+      color: var(--white);
+    }
+
+    .pullquote p strong {
+      color: var(--red);
+      font-style: normal;
+    }
+
+    /* VICTIMS SECTION */
+    .victims-block {
+      background: rgba(192,32,42,0.08);
+      border: 1px solid rgba(192,32,42,0.25);
+      padding: 3rem;
+      margin: 3rem 0;
+    }
+
+    .victims-block h3 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2rem;
+      color: var(--red);
+      margin-bottom: 1.5rem;
+      letter-spacing: 0.05em;
+    }
+
+    .victims-block p {
+      font-size: 1.05rem;
+      line-height: 1.8;
+      color: var(--accent);
+      opacity: 0.9;
+      margin-bottom: 1rem;
+    }
+
+    .victims-block p:last-child { margin-bottom: 0; }
+
+    /* ACCOMPLICES NOTE */
+    .accomplice-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px,1fr));
+      gap: 1.5rem;
+      margin-top: 1.5rem;
+    }
+
+    .acc-card {
+      background: var(--gray);
+      padding: 1.5rem;
+      border-top: 3px solid var(--red);
+      opacity: 0;
+      transform: translateY(15px);
+      transition: all 0.5s ease;
+    }
+
+    .acc-card.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .acc-card .name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.3rem;
+      letter-spacing: 0.05em;
+      color: var(--white);
+      margin-bottom: 0.5rem;
+    }
+
+    .acc-card .role {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      color: var(--red);
+      text-transform: uppercase;
+      margin-bottom: 0.8rem;
+    }
+
+    .acc-card .desc {
+      font-size: 0.9rem;
+      line-height: 1.6;
+      color: var(--mid);
+    }
+
+    /* FINAL STATEMENT */
+    .final {
+      text-align: center;
+      padding: 6rem 2rem;
+      border-top: 1px solid rgba(192,32,42,0.3);
+      margin-top: 4rem;
+    }
+
+    .final h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.5rem, 8vw, 5rem);
+      letter-spacing: 0.05em;
+      color: var(--white);
+      line-height: 1.1;
+      margin-bottom: 2rem;
+    }
+
+    .final h2 span { color: var(--red); }
+
+    .final p {
+      font-size: 1.1rem;
+      line-height: 1.8;
+      color: var(--accent);
+      opacity: 0.8;
+      max-width: 600px;
+      margin: 0 auto 1.5rem;
+    }
+
+    .hotline {
+      display: inline-block;
+      margin-top: 1.5rem;
+      background: var(--red);
+      padding: 1rem 2.5rem;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.8rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--white);
+      text-decoration: none;
+    }
+
+    footer {
+      background: var(--gray);
+      padding: 2rem 3rem;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      color: var(--mid);
+      text-align: center;
+      line-height: 1.8;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 600px) {
+      .hero { padding: 2rem 1.5rem; }
+      main { padding: 0 1.5rem 4rem; }
+      .fact-item { grid-template-columns: 1fr; gap: 0.5rem; }
+      .fact-num { font-size: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-lines"></div>
+    <div class="warning-bar">
+      <span> Content Warning: Abuse, Sex Trafficking, Exploitation of Minors</span>
+      <span>This page exists to inform — not glorify</span>
+    </div>
+
+    <div class="hero-content">
+      <p class="hero-tag">Exposing the truth · Justice for survivors</p>
+      <div class="hero-name">
+        <div>JEFFREY</div>
+        <div class="struck">EPSTEIN</div>
+      </div>
+      <p class="hero-sub">
+        He was a financier. He was well-connected. He was powerful.<br>
+        He was also a <strong>serial predator</strong> who abused hundreds of young girls —
+        and the world needs to understand exactly what he did, and why it was so deeply, irredeemably wrong.
+      </p>
+    </div>
+    <div class="scroll-cue">SCROLL TO READ ↓</div>
+  </section>
+
+  <main>
+
+    <!-- CONDEMNATION BANNER -->
+    <div class="condemn-banner">
+      <div class="icon"></div>
+      <p>What Jeffrey Epstein did was not a "scandal." It was not a "controversy." It was the systematic sexual abuse and trafficking of children and young women. There is no nuance here. It was evil, it was criminal, and the survivors deserve to be heard, believed, and supported.</p>
+    </div>
+
+    <!-- STATS -->
+    <div class="stat-row">
+      <div class="stat-cell">
+        <div class="big">100+</div>
+        <div class="label">Known victims identified</div>
+      </div>
+      <div class="stat-cell">
+        <div class="big">2</div>
+        <div class="label">Times he was prosecuted</div>
+      </div>
+      <div class="stat-cell">
+        <div class="big">13mo</div>
+        <div class="label">First sentence (shockingly light)</div>
+      </div>
+      <div class="stat-cell">
+        <div class="big">$635M+</div>
+        <div class="label">Estate paid in victim settlements</div>
+      </div>
+    </div>
+
+    <!-- SECTION 1: WHO HE WAS -->
+    <div class="section-label">
+      <span class="num">01</span>
+      <h2>Who He Was</h2>
+    </div>
+
+    <div class="fact-list">
+      <div class="fact-item">
+        <div class="fact-num">1</div>
+        <div class="fact-body">
+          <div class="fact-title">A Self-Made Mystery</div>
+          <p class="fact-text">Epstein claimed to be a billionaire financier and money manager for ultra-wealthy clients, but his actual source of wealth was never fully explained. He dropped out of Cooper Union, briefly taught at Dalton School in NYC, then worked at Bear Stearns. He eventually launched his own firm, J. Epstein & Co., supposedly managing money only for clients with $1 billion or more. Investigators later suggested his wealth may have been partly derived from blackmail of the powerful people he cultivated.</p>
+          <div class="verdict">The glamour and mystery around his wealth was used deliberately — it gave him access to the powerful people who could protect him.</div>
+        </div>
+      </div>
+
+      <div class="fact-item">
+        <div class="fact-num">2</div>
+        <div class="fact-body">
+          <div class="fact-title">An Engineered Social Network</div>
+          <p class="fact-text">Epstein spent decades deliberately cultivating friendships with some of the most powerful people on earth — presidents, princes, scientists, academics, and media figures. He hosted dinner parties, flew people on his private jet (nicknamed the "Lolita Express"), and positioned himself as an intellectual patron. This network wasn't accidental — it was armor. The more powerful his connections, the safer he felt.</p>
+          <div class="verdict">Using friendship and social access to build immunity from accountability is a form of corruption in itself. Power should never be a shield for abuse.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 2: WHAT HE DID -->
+    <div class="section-label">
+      <span class="num">02</span>
+      <h2>What He Actually Did</h2>
+    </div>
+
+    <div class="fact-list">
+      <div class="fact-item">
+        <div class="fact-num">3</div>
+        <div class="fact-body">
+          <div class="fact-title">He Ran a Sex Trafficking Network</div>
+          <p class="fact-text">Epstein and his associates — most notably Ghislaine Maxwell — recruited vulnerable young girls, many from economically disadvantaged backgrounds. They were lured with promises of money, modeling opportunities, or educational support. Once in contact with Epstein, they were sexually abused. Many were then coerced into recruiting other girls in what prosecutors described as a pyramid of abuse.</p>
+          <div class="verdict">Sex trafficking is not a victimless crime. Every single person in that network — recruiter, enabler, or abuser — caused real, devastating harm to real human beings.</div>
+        </div>
+      </div>
+
+      <div class="fact-item">
+        <div class="fact-num">4</div>
+        <div class="fact-body">
+          <div class="fact-title">Victims Were Often Minors</div>
+          <p class="fact-text">Many of Epstein's victims were underage — some as young as 14 years old. Federal prosecutors in 2019 stated that he abused "dozens of minor girls." The abuse happened across multiple locations: his Manhattan mansion, his Palm Beach estate, his New Mexico ranch, his private island, and abroad. The scale was not a one-time offense — it was a sustained, organized, predatory operation spanning years.</p>
+          <div class="verdict">Abusing children is one of the most profound violations of human dignity that exists. Children cannot consent. There is nothing ambiguous about this.</div>
+        </div>
+      </div>
+
+      <div class="fact-item">
+        <div class="fact-num">5</div>
+        <div class="fact-body">
+          <div class="fact-title">The 2008 "Sweetheart Deal" Was a Scandal of Its Own</div>
+          <p class="fact-text">In 2008, after Florida investigators built a substantial case against Epstein, U.S. Attorney Alexander Acosta gave him one of the most criticized plea deals in American legal history. Epstein pleaded guilty to two state charges of soliciting prostitution — including of a minor — and received just 13 months in county jail. He was allowed to leave on "work release" for 12 hours a day, 6 days a week. Dozens of potential federal charges were dropped. Victims were never notified of the deal, which was later ruled to have violated federal law.</p>
+          <div class="verdict">When the justice system fails survivors by protecting wealthy abusers, it doesn't just fail the individual — it sends a message that money can buy freedom from consequence. That is unacceptable.</div>
+        </div>
+      </div>
+
+      <div class="fact-item">
+        <div class="fact-num">6</div>
+        <div class="fact-body">
+          <div class="fact-title">He Had Cameras Everywhere</div>
+          <p class="fact-text">Investigators found hidden cameras throughout his properties — in guest bedrooms, bathrooms, and common areas. Prosecutors believed Epstein used secretly recorded footage of powerful guests as leverage. This made his network not just a criminal enterprise of abuse, but potentially a blackmail operation that kept influential people in his orbit for fear of exposure.</p>
+          <div class="verdict">Surveillance used for coercion is a tool of predators and manipulators. It shows a calculated, premeditated operation — not a person who "made mistakes."</div>
+        </div>
+      </div>
+
+      <div class="fact-item">
+        <div class="fact-num">7</div>
+        <div class="fact-body">
+          <div class="fact-title">He Continued After His First Conviction</div>
+          <p class="fact-text">Despite his 2008 conviction as a registered sex offender, Epstein continued operating largely as he always had. He retained his properties, his jet, his social connections, and his lifestyle. His name appeared in the black books and flight logs of the powerful. It took a decade — and the courage of survivors speaking publicly — before federal authorities finally charged him again in 2019.</p>
+          <div class="verdict">A system that allows a convicted sex offender to simply carry on is a broken system. Survivors who came forward for years before being believed deserve acknowledgment and respect.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PULLQUOTE -->
+    <div class="pullquote">
+      <p>"These were not 'complicated' relationships or 'gray areas.' They were children. They were manipulated, coerced, and abused by someone with vast resources and vast power — and that is <strong>never acceptable</strong>, under any circumstances, regardless of wealth or connections."</p>
+    </div>
+
+    <!-- SECTION 3: THE VICTIMS -->
+    <div class="section-label">
+      <span class="num">03</span>
+      <h2>The Survivors</h2>
+    </div>
+
+    <div class="victims-block">
+      <h3>Their Stories Are What Matter Most</h3>
+      <p>More than 100 women and girls have been identified as victims of Epstein's abuse. Survivors including Virginia Giuffre, Sarah Ransome, and many others who chose to speak publicly showed enormous courage in coming forward — often against legal and reputational pressure from Epstein's team of lawyers.</p>
+      <p>Virginia Giuffre sued Epstein and his associates, alleging she was trafficked to powerful figures starting at age 17. She fought for years, publicly and in court, to hold those responsible accountable. Her courage helped crack the case wide open.</p>
+      <p>Many victims have spoken about the lasting psychological harm — PTSD, difficulty trusting others, and years of feeling that no one would believe them because of how wealthy and connected their abuser was. That harm is real, ongoing, and deserves recognition.</p>
+      <p><strong>Survivors are not defined by what was done to them. They are defined by their strength, resilience, and the courage it takes to speak truth to power.</strong></p>
+    </div>
+
+    <!-- SECTION 4: THE NETWORK -->
+    <div class="section-label">
+      <span class="num">04</span>
+      <h2>Named in the Files</h2>
+    </div>
+
+    <p style="font-size:1rem; line-height:1.75; color: var(--accent); opacity:0.8; margin-bottom: 0.8rem;">
+      Epstein did not operate alone. The following individuals have been named in court documents, depositions, DOJ files, and survivor testimony. <strong style="color:var(--white)">Being named does not automatically constitute criminal guilt</strong> — but accountability requires transparency. Where individuals have been formally convicted or charged, that is stated clearly.
+    </p>
+    <p style="font-size:0.85rem; line-height:1.7; color: var(--mid); margin-bottom: 2rem; font-style:italic;">
+      Source: U.S. DOJ Epstein Library (justice.gov/epstein), unsealed court filings, survivor depositions, and federal indictments.
+    </p>
+
+    <div class="accomplice-cards">
+      <div class="acc-card">
+        <div class="name">Ghislaine Maxwell</div>
+        <div class="role">CONVICTED — 20 Years Federal Prison</div>
+        <div class="desc">Epstein's closest associate and primary recruiter. Convicted in December 2021 on five federal counts including sex trafficking of a minor and conspiracy. She lured vulnerable young girls, groomed them, and directly participated in their abuse. Sentenced to 20 years in prison in 2022. Her conviction is the most significant legal accountability in this case beyond Epstein himself.</div>
+      </div>
+      <div class="acc-card">
+        <div class="name">Alexander Acosta</div>
+        <div class="role">Former U.S. Attorney — Resigned 2019</div>
+        <div class="desc">As U.S. Attorney for the Southern District of Florida, Acosta personally negotiated the 2008 non-prosecution agreement that allowed Epstein to plead guilty to minor state charges and serve only 13 months — avoiding federal sex trafficking charges that could have meant decades in prison. He was later appointed U.S. Secretary of Labor and resigned in 2019 when the deal was exposed as illegally concealed from victims. A DOJ internal review concluded he used "poor judgment."</div>
+      </div>
+      <div class="acc-card">
+        <div class="name">Prince Andrew (Andrew Mountbatten-Windsor)</div>
+        <div class="role">Accused — Settled Civil Lawsuit 2022; Arrested 2025</div>
+        <div class="desc">Virginia Giuffre accused Prince Andrew of sexually abusing her on at least three occasions before she turned 18, including at Ghislaine Maxwell's London home. Survivor Johanna Sjoberg separately testified that Andrew groped her breast at Epstein's Manhattan mansion in 2001, with Epstein and Maxwell present. Andrew denied the allegations and claimed he could not recall ever meeting Giuffre — despite photographic evidence. In 2022 he settled Giuffre's civil lawsuit for an undisclosed sum and was stripped of his royal titles. In February 2025, Andrew was arrested on charges of misconduct in public office related to sharing confidential information with Epstein.</div>
+      </div>
+      <div class="acc-card">
+        <div class="name">Jean-Luc Brunel</div>
+        <div class="role">Charged With Rape of Minors — Died 2022</div>
+        <div class="desc">A French modeling agent and Epstein's close travel companion. Virginia Giuffre testified that Maxwell "sent her to many places to have sex with Brunel." Court documents state Brunel would lure girls as young as 12 from disadvantaged backgrounds with promises of modeling careers, bring them to the U.S., and "farm them out to his friends, especially Epstein." He was arrested in France in 2020 and charged with the rape and sexual assault of minors. He was found hanged in his Paris jail cell in February 2022 before trial. His connection to Epstein spanned nearly three decades.</div>
+      </div>
+      <div class="acc-card">
+        <div class="name">Alan Dershowitz</div>
+        <div class="role">Accused by Survivor — Denies All Allegations</div>
+        <div class="desc">The prominent Harvard Law professor represented Epstein in the 2008 case and helped negotiate the non-prosecution agreement. Court documents state that Epstein "required" a minor (Jane Doe #3) to have sexual relations with Dershowitz on multiple occasions. The documents further allege Dershowitz "was an eyewitness to the sexual abuse of many other minors by Epstein." Virginia Giuffre initially named him as an abuser in sworn filings but later withdrew the specific allegation against him, saying she "may have made a mistake" in identification due to the trauma of the period. Dershowitz has denied all abuse allegations throughout. In 2025, he stated publicly that he knows names being suppressed from the files and knows who is suppressing them.</div>
+      </div>
+      <div class="acc-card">
+        <div class="name">Sarah Kellen, Lesley Groff, Adriana Ross, Nadia Marcinkova</div>
+        <div class="role">Unindicted Co-Conspirators — Named in 2008 Plea Deal</div>
+        <div class="desc">These four women were named as "unindicted co-conspirators" in Acosta's 2007–2008 plea agreement — meaning prosecutors believed they assisted in Epstein's crimes but gave them immunity as part of the deal. They were described by the New York Times as part of "the Epstein system." Rina Oh, another recruiter, later spoke to the press in 2021 about her role. When Maxwell was sentenced in 2022, Judge Alison Nathan specifically described Kellen as having played a significant role in the trafficking operation.</div>
+      </div>
+      <div class="acc-card">
+        <div class="name">Les Wexner</div>
+        <div class="role">Named as "Co-Conspirator" in FBI Document — Not Charged</div>
+        <div class="desc">The billionaire founder of L Brands (Victoria's Secret, Bath and Body Works) employed Epstein as his personal money manager and gave him extraordinary access to his finances and social world — including signing over power of attorney. An FBI document in the released files names Wexner as a "co-conspirator," though he has never been charged. Virginia Giuffre alleged she was trafficked to Wexner. He has denied all wrongdoing and said he cut ties with Epstein in 2007 after discovering Epstein had stolen money from him. He gave a five-hour deposition before Congress in February 2025.</div>
+      </div>
+      <div class="acc-card">
+        <div class="name">Glenn Dubin</div>
+        <div class="role">Accused by Survivor — Denies Allegations</div>
+        <div class="desc">A hedge fund billionaire and longtime friend of Epstein. Virginia Giuffre named Dubin in depositions as one of the men she was directed to have sex with through Epstein's network. Dubin has denied the allegations throughout. His name appears throughout the released court documents and flight logs. He has not been charged with any crime.</div>
+      </div>
+      <div class="acc-card">
+        <div class="name">Bill Richardson</div>
+        <div class="role">Accused by Survivor — Denied; Died 2023</div>
+        <div class="desc">The late former Governor of New Mexico and former U.S. Ambassador to the United Nations. Virginia Giuffre testified that Maxwell directed her to give Richardson a massage. Giuffre named him as one of the men she was directed to engage with sexually. Richardson denied ever meeting Giuffre before his death in August 2023. He was never charged with any crime.</div>
+      </div>
+      <div class="acc-card">
+        <div class="name">George Mitchell</div>
+        <div class="role">Accused by Survivor — Denies Allegations</div>
+        <div class="desc">The former U.S. Senate Majority Leader and diplomat. Virginia Giuffre testified she had sex with Mitchell as part of Epstein's trafficking network. Epstein's former chef, Juan Alessi, separately stated in testimony that Mitchell was at Epstein's Palm Beach home frequently. Mitchell has denied any sexual misconduct. He has not been charged with any crime.</div>
+      </div>
+      <div class="acc-card">
+        <div class="name">Marvin Minsky</div>
+        <div class="role">Accused by Survivor — Died 2016</div>
+        <div class="desc">The pioneering MIT computer scientist and co-founder of the AI lab. Virginia Giuffre testified she was directed to have sex with Minsky during a visit to Epstein's island. Minsky died in January 2016 and was never charged. His estate disputed the allegations.</div>
+      </div>
+      <div class="acc-card">
+        <div class="name">Jes Staley</div>
+        <div class="role">Resigned as Barclays CEO — Under Investigation</div>
+        <div class="desc">The former chief executive of Barclays Bank. Staley maintained a close personal relationship with Epstein for years after Epstein's 2008 conviction for sex crimes — a relationship he concealed from Barclays' board. When the extent of their correspondence became known, Staley resigned in November 2021. The UK Financial Conduct Authority pursued regulatory proceedings against him. Internal emails showed Staley describing his visits to Epstein's island in unusually intimate terms.</div>
+      </div>
+
+      <!-- MAJOR NAMED FIGURES — merged into this section -->
+      <div class="acc-card">
+        <div class="name">Donald Trump</div>
+        <div class="role">Named in Files — No Charges; Multiple Unverified Allegations</div>
+        <div class="desc">Trump and Epstein attended the same social events in New York and Palm Beach through the 1990s. Flight logs confirmed Trump flew on Epstein's private jet at least seven to eight times between 1993 and 1997. A January 2020 internal DOJ email states Trump "traveled on Epstein's private jet many more times than previously has been reported." One 1995 handwritten flight log lists Trump and his son Eric alongside Epstein and Ghislaine Maxwell. The files also contain an email from Epstein stating Trump "knew about the girls" — Trump has called this fabricated. The files additionally contain a spreadsheet of unverified FBI tip-line calls with lurid allegations involving Trump; the DOJ stated these were "quickly determined to not be credible." None of Epstein's publicly identified victims has accused Trump of wrongdoing. Trump signed the Epstein Files Transparency Act in November 2025.</div>
+        <div style="margin-top:1rem;"><a href="https://www.whitehouse.gov/contact/" target="_blank" style="font-family:'IBM Plex Mono',monospace; font-size:0.65rem; letter-spacing:0.15em; color:var(--red); text-decoration:none; border-bottom:1px solid rgba(192,32,42,0.4);">Contact: whitehouse.gov/contact</a></div>
+      </div>
+      <div class="acc-card">
+        <div class="name">Bill Clinton</div>
+        <div class="role">Named in Files — Subpoenaed by Congress; No Charges Filed</div>
+        <div class="desc">Clinton's name and photographs appear throughout the released files. His spokesperson confirmed he took four trips on Epstein's jet in 2002 and 2003, traveling to Europe, Asia, and Africa, with Secret Service present on every leg. A 2009 email places Clinton at an after-party at Ghislaine Maxwell's home. The investigative file includes photographs of Clinton that Epstein kept at his New York mansion — including photos of Clinton swimming and posing with women whose faces are redacted. None of Epstein's publicly identified victims has accused Clinton of involvement in Epstein's crimes. He has been subpoenaed by the House Oversight Committee to give a deposition; the Clintons have refused to testify.</div>
+        <div style="margin-top:1rem;"><a href="https://www.clintonfoundation.org/contact/" target="_blank" style="font-family:'IBM Plex Mono',monospace; font-size:0.65rem; letter-spacing:0.15em; color:var(--red); text-decoration:none; border-bottom:1px solid rgba(192,32,42,0.4);">Contact: clintonfoundation.org/contact</a></div>
+      </div>
+      <div class="acc-card">
+        <div class="name">Bill Gates</div>
+        <div class="role">Named in Files — No Charges; Relationship Documented Post-Conviction</div>
+        <div class="desc">Gates's connection to Epstein is among the most extensively documented in the released files. The two met repeatedly from 2011 onward — years after Epstein's 2008 sex crimes conviction — for dinners and philanthropy discussions. The files include pictures of Gates posing with women whose faces are redacted. Two emails Epstein sent to himself in 2013 allege Gates engaged in extramarital affairs with Russian women and sought drugs to manage consequences; the Gates Foundation denied these as "absolutely absurd and completely false." Gates's former wife Melinda French Gates, when asked, responded: "This takes me back to the worst times of my marriage" — widely noted as not a flat denial. Gates has said meeting Epstein was a mistake. No victim has accused Gates of criminal acts.</div>
+        <div style="margin-top:1rem;"><a href="https://www.gatesfoundation.org/about/contact/write-to-us" target="_blank" style="font-family:'IBM Plex Mono',monospace; font-size:0.65rem; letter-spacing:0.15em; color:var(--red); text-decoration:none; border-bottom:1px solid rgba(192,32,42,0.4);">Contact: gatesfoundation.org — Write to Us</a></div>
+      </div>
+      <div class="acc-card">
+        <div class="name">Elon Musk</div>
+        <div class="role">Named in Files — No Charges; Emails Contradict Public Statements</div>
+        <div class="desc">Emails in the DOJ files show Musk actively pursuing visits to Epstein's private island in 2012 and 2013 — years after Epstein's 2008 conviction. In one 2012 email, Musk asked: "What day/night will be the wildest party on your island?" and specified he would bring only himself and his then-wife Talulah Riley. Epstein's reply noted "the ratio on my island" might make Musk's companion uncomfortable. Musk has publicly claimed he "declined repeated invitations" and had "very little correspondence" with Epstein. The released files directly contradict that characterization. No victim has accused Musk of criminal wrongdoing. Musk has stated on X that he pushed hardest to have the files released. He can be reached publicly via X (formerly Twitter): <strong>@elonmusk</strong>.</div>
+        <div style="margin-top:1rem;"><a href="https://x.com/elonmusk" target="_blank" style="font-family:'IBM Plex Mono',monospace; font-size:0.65rem; letter-spacing:0.15em; color:var(--red); text-decoration:none; border-bottom:1px solid rgba(192,32,42,0.4);">Contact: x.com/elonmusk</a></div>
+      </div>
+      <div class="acc-card">
+        <div class="name">Howard Lutnick</div>
+        <div class="role">Trump Commerce Secretary — Files Contradict His Own Account</div>
+        <div class="desc">Files confirm Lutnick arranged a visit to Epstein's private Caribbean island in December 2012 with his wife, another couple, and their children combined. In October 2025, Lutnick publicly called Epstein "gross" and "the greatest blackmailer ever," claiming he had cut ties decades ago. The released files show he continued associating with Epstein well after that claimed falling-out — including attempting to invite Epstein to a Hillary Clinton fundraiser in 2015. A Commerce Department spokesperson said he had "limited interactions with Mr. Epstein in the presence of his wife and has never been accused of wrongdoing."</div>
+        <div style="margin-top:1rem;"><a href="https://www.commerce.gov/about/contact-us" target="_blank" style="font-family:'IBM Plex Mono',monospace; font-size:0.65rem; letter-spacing:0.15em; color:var(--red); text-decoration:none; border-bottom:1px solid rgba(192,32,42,0.4);">Contact: commerce.gov/about/contact-us</a></div>
+      </div>
+      <div class="acc-card">
+        <div class="name">Steve Bannon</div>
+        <div class="role">Named in Files — Texts Show Active Friendship Until Epstein's Death</div>
+        <div class="desc">Hundreds of friendly texts between Epstein and former Trump chief strategist Steve Bannon, released in the DOJ files, show an active relationship running up to weeks before Epstein's 2019 arrest. The two discussed politics, travel, and a documentary Bannon was reportedly planning that would help "salvage Epstein's reputation." In March 2019 — after Epstein had been publicly charged with sex crimes — Bannon asked Epstein if he could provide his plane to pick Bannon up from a trip. Bannon has not been charged with any crime in connection with Epstein.</div>
+      </div>
+      <div class="acc-card">
+        <div class="name">Larry Summers</div>
+        <div class="role">Named in Files — Resigned from OpenAI Board; Acknowledged Wrongdoing</div>
+        <div class="desc">Clinton's former Treasury Secretary and ex-president of Harvard University. The files are described by PBS as "full of references to meetings and dinners" between Summers and Epstein. A released document shows Summers emailing Epstein in 2019 — after Epstein had been federally charged with abusing minors — to describe flirtatious interactions with a woman; Epstein replied "you reacted well." Summers was also named as executor in an early version of Epstein's will, which his spokesperson said he had no knowledge of. He has called his interactions with Epstein "a major error of judgment" and resigned from the OpenAI board and stopped teaching at Harvard after the first file releases.</div>
+      </div>
+      <div class="acc-card">
+        <div class="name">Sergey Brin</div>
+        <div class="role">Named in Files — Google Co-Founder; No Charges</div>
+        <div class="desc">The Google co-founder made documented plans to meet with Epstein and Maxwell at Epstein's Manhattan townhouse. In a 2003 email exchange, Maxwell invited Brin to a screening of a film in New York, then followed up to invite him to a "happily casual and relaxed" dinner at Epstein's house. Brin offered to bring Google's then-CEO Eric Schmidt. The meetings occurred years before Epstein's public prosecution. Brin has not been charged with any crime, and no victim has named him in allegations of misconduct.</div>
+      </div>
+      <div class="acc-card">
+        <div class="name">Peter Mandelson</div>
+        <div class="role">UK Politician — Called Epstein "My Best Pal"; Fired as UK Ambassador</div>
+        <div class="desc">The British Labour politician and former European Commissioner. Released emails showed Mandelson calling Epstein "my best pal" and advising him on seeking early jail release. Later files showed emails in which Mandelson allegedly leaked information about potential UK asset sales and tax changes to Epstein during the 2008 financial crisis, and that Epstein had recorded payments to Mandelson or his then-partner. Mandelson was fired as UK Ambassador to the United States after the first batch of emails became public, and subsequently resigned from the House of Lords. He has denied wrongdoing and apologized to Epstein's victims.</div>
+      </div>
+      <div class="acc-card">
+        <div class="name">Richard Branson</div>
+        <div class="role">Named in Files — Denies Wrongdoing</div>
+        <div class="desc">The Virgin Group founder appears in the released files in connection with Epstein. A 2013 email exchange shows Epstein thanking Branson for "hospitality," referencing "the island," and discussing financial transactions. Branson wrote to Epstein suggesting Gates publicly defend him to rehabilitate his image. Virgin's statement acknowledged contact but said dealings were "limited to group or business settings" and that Branson cut contact after his team "uncovered serious allegations." Branson has not been accused of criminal wrongdoing by any survivor.</div>
+      </div>
+      <div class="acc-card">
+        <div class="name">Steve Tisch</div>
+        <div class="role">Named Over 400 Times in Released Files</div>
+        <div class="desc">The New York Giants co-owner and film producer is mentioned more than 400 times in files released in January 2026. Correspondence shows Epstein repeatedly attempting to connect Tisch with women, including a 2013 exchange with the subject line "Ukrainian girl." Tisch acknowledged a "brief association" with Epstein, stated he never visited the island, and said he "deeply regrets" having known him. He has not been charged with any crime.</div>
+      </div>
+      <div class="acc-card">
+        <div class="name">Kathryn Ruemmler</div>
+        <div class="role">Former Obama White House Counsel — Named in Files</div>
+        <div class="desc">Ruemmler served as White House Counsel under President Obama (2011–2014) and is currently Chief Legal Officer at Goldman Sachs. A December 2015 email released in the files shows Ruemmler writing to a recipient: "I adore him. It's like having another older brother!" — referring to Epstein, after he offered her a first-class ticket to Europe. She told the Wall Street Journal in 2023: "I regret ever knowing Jeffrey Epstein." She has not been accused of any wrongdoing or charged with any crime.</div>
+      </div>
+    </div>
+
+    <!-- DOJ FILES LINK -->
+    <div style="background: rgba(192,32,42,0.08); border: 1px solid rgba(192,32,42,0.3); padding: 2.5rem; margin: 3rem 0;">
+      <p style="font-family: 'IBM Plex Mono', monospace; font-size: 0.65rem; letter-spacing: 0.3em; color: var(--red); text-transform: uppercase; margin-bottom: 1rem;">Official Government Source</p>
+      <p style="font-family: 'Bebas Neue', sans-serif; font-size: 2rem; letter-spacing: 0.04em; color: var(--white); margin-bottom: 1rem;">Read The DOJ Epstein Files Yourself</p>
+      <p style="font-size: 1rem; line-height: 1.75; color: var(--accent); opacity: 0.85; margin-bottom: 1.5rem;">
+        In November 2025, Congress passed the Epstein Files Transparency Act, signed into law by President Trump. The U.S. Department of Justice has released nearly 3.5 million pages of files — including FBI investigation records, court filings, flight logs, emails, and case documents from the Florida and New York prosecutions. The files are publicly available and searchable. Read them yourself. Draw your own conclusions.
+      </p>
+      <a href="https://www.justice.gov/epstein" target="_blank" style="display:inline-block; background: var(--red); padding: 1rem 2rem; font-family: 'IBM Plex Mono', monospace; font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--white); text-decoration: none; margin-right: 1rem; margin-bottom: 0.5rem;">justice.gov/epstein — DOJ Epstein Library</a>
+      <a href="https://www.justice.gov/epstein/doj-disclosures" target="_blank" style="display:inline-block; border: 1px solid var(--red); padding: 1rem 2rem; font-family: 'IBM Plex Mono', monospace; font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--red); text-decoration: none; margin-bottom: 0.5rem;">DOJ Disclosures — All Released Documents</a>
+    </div>
+
+    <!-- SECTION 5: DID HE ACTUALLY DIE? -->
+    <div class="section-label">
+      <span class="num">05</span>
+      <h2>Did He Actually Die?</h2>
+    </div>
+
+    <div style="background: rgba(192,32,42,0.06); border: 1px solid rgba(192,32,42,0.25); padding: 2rem; margin-bottom: 2rem;">
+      <p style="font-size:1rem; line-height:1.8; color:var(--accent); opacity:0.9;">The official ruling is suicide. The FBI and DOJ released a joint memo in July 2025 concluding Epstein died by suicide after what they called an "exhaustive review." But a significant body of forensic, physical, and procedural evidence raises questions that many — including Epstein's own lawyers, his brother, his co-defendant Ghislaine Maxwell, and independent forensic experts — say have never been satisfactorily answered. One public poll found only 16% of Americans believed the suicide ruling. 45% believed he was murdered. 39% said they were unsure. Below are the documented reasons why so many people do not believe the official story.</p>
+    </div>
+
+    <div class="fact-list">
+      <div class="fact-item">
+        <div class="fact-num">8</div>
+        <div class="fact-body">
+          <div class="fact-title">Three Broken Bones — Extremely Rare in Hanging Suicides</div>
+          <p class="fact-text">The autopsy, witnessed by independent forensic pathologist Dr. Michael Baden — hired by Epstein's family — revealed three broken bones in Epstein's neck: a fracture of the hyoid bone and two fractures of the thyroid cartilage. Baden, a former New York City chief medical examiner with 50 years of experience, stated he had never seen three neck fractures in a hanging suicide in his entire career. He told Newsweek: "Even one fracture, we have to investigate the possibility of a homicide. Two definitely warrant a full investigation." He concluded the injuries were "far more consistent" with homicidal strangulation than suicidal hanging. The official medical examiner, Dr. Barbara Sampson, stood by her suicide ruling, noting other experts say such fractures, while rare, can occur in hangings — particularly in older individuals.</p>
+          <div class="verdict">When the forensic expert present at the autopsy says the physical evidence is more consistent with murder than suicide, that is not a fringe conspiracy theory. That is a credentialed professional's documented finding that demands serious inquiry.</div>
+        </div>
+      </div>
+
+      <div class="fact-item">
+        <div class="fact-num">9</div>
+        <div class="fact-body">
+          <div class="fact-title">The Surveillance Cameras "Malfunctioned"</div>
+          <p class="fact-text">Two surveillance cameras positioned directly outside Epstein's cell — the only cameras that could have recorded what happened the night he died — both malfunctioned and captured no usable footage. The New York City medical examiner reviewed jail surveillance footage six days after Epstein's death and concluded the video was too blurry to identify any individuals. CBS News's analysis of the footage found a partially visible figure in what appeared to be an orange prison uniform ascending the stairs toward Epstein's tier during the estimated window of his death — a detail official reports made no mention of. Attorney General Bill Barr, who reviewed the case, acknowledged "serious irregularities" at the jail.</p>
+          <div class="verdict">Two cameras failing simultaneously outside the cell of the highest-profile prisoner in the United States, on the one night he dies, is either an extraordinary coincidence or something far more deliberate. The American public deserves a clear answer.</div>
+        </div>
+      </div>
+
+      <div class="fact-item">
+        <div class="fact-num">10</div>
+        <div class="fact-body">
+          <div class="fact-title">Guards Were Not Checking On Him — And May Have Falsified Logs</div>
+          <p class="fact-text">Epstein was required to be checked on every 30 minutes. The two guards on duty the night he died — Tova Noel and Ghitto Bonhomme — failed to conduct those checks for hours, and are suspected of falsifying log entries to indicate they had checked on him when they had not. Both were later charged with conspiracy to defraud the United States and making false records. Both were working overtime due to chronic staffing shortages. Epstein's body was not found for hours; no official time of death was ever established. The FBI did not arrive to process the cell until more than seven hours after his body was discovered — by which time the scene had been disturbed and his body removed.</p>
+          <div class="verdict">A crime scene that isn't preserved, guards who falsified records, and no confirmed time of death — this is not the hallmark of a properly investigated death. It is the hallmark of institutional failure at best, and deliberate concealment at worst.</div>
+        </div>
+      </div>
+
+      <div class="fact-item">
+        <div class="fact-num">11</div>
+        <div class="fact-body">
+          <div class="fact-title">He Had Just Been Taken Off Suicide Watch</div>
+          <p class="fact-text">On July 23, 2019 — just weeks before his death — Epstein was found semiconscious in his cell with injuries to his neck. He was placed on suicide watch as a result. Six days later, psychological staff removed him from suicide watch following a psychiatric examination. His defense attorney Reid Weingarten told a court: "We did not see a despairing, despondent, suicidal person" when they visited Epstein shortly before his death. Epstein's brother Mark told reporters: "I could see if he got a life sentence, I could then see him taking himself out — but he had a bail hearing coming up." Spencer Kuvin, a lawyer representing three of Epstein's victims, stated after the first July incident that he believed it was an attempted murder and that there was a high probability Epstein would be killed before trial.</p>
+          <div class="verdict">His own lawyers said he showed no signs of suicidal intent. His own brother said the timing made no sense. A victim's attorney predicted murder weeks before it happened. These are not small details.</div>
+        </div>
+      </div>
+
+      <div class="fact-item">
+        <div class="fact-num">12</div>
+        <div class="fact-body">
+          <div class="fact-title">Ghislaine Maxwell Said She Does Not Believe He Died by Suicide</div>
+          <p class="fact-text">In August 2025, during a recorded interview with Deputy U.S. Attorney General Todd Blanche, Ghislaine Maxwell — Epstein's co-conspirator who knew him for decades — stated directly: "I do not believe he died by suicide, no." Maxwell, who is serving a 20-year federal sentence and has no obvious motive to lie about this particular point, has consistently maintained this position. Epstein's brother Mark has made the same statement publicly. The DOJ Inspector General's 2023 report acknowledged the investigation into Epstein's death "did not follow typical investigative procedures into a suspicious death."</p>
+          <div class="verdict">The person who knew Epstein most closely — for decades — does not believe he killed himself. That is not nothing. That is a direct statement from a primary witness that the official story is wrong.</div>
+        </div>
+      </div>
+
+      <div class="fact-item">
+        <div class="fact-num">13</div>
+        <div class="fact-body">
+          <div class="fact-title">The "Faked Death" Theory — Evidence and Counter-Evidence</div>
+          <p class="fact-text">Beyond murder, a separate theory holds that Epstein faked his own death entirely — that a man with billions of dollars, global connections, intelligence ties, and every reason to disappear arranged to do exactly that. Proponents point to: the camera failures, the lack of confirmed DNA testing at the scene, Epstein's brother stating he never received results of any DNA tests, autopsy photos on which some observers claim a tattoo visible in life photos is absent, and the extraordinary motive he had to escape prosecution. In 2025, a DOJ document catalogued as EFTA00133623 surfaced in the released files, reigniting viral social media discussion about whether Epstein is alive. The DOJ itself, the FBI, and independent forensic teams have concluded he is dead. No credible physical evidence has been produced to confirm he is alive. But the documented failures of the investigation leave enough gaps that a definitive, uncontested conclusion remains, for many, out of reach.</p>
+          <div class="verdict">There is no confirmed evidence that Epstein is alive. What there is — documented — is a death investigation so riddled with failures, procedural breaches, and unexplained anomalies that the public has been given no clean reason to fully trust the official account. The responsibility for that doubt lies entirely with the institutions that botched the investigation.</div>
+        </div>
+      </div>
+
+      <div class="fact-item">
+        <div class="fact-num">14</div>
+        <div class="fact-body">
+          <div class="fact-title">His Estate Paid Over $635 Million to Victims</div>
+          <p class="fact-text">Regardless of how he died, the legal fight for survivors continued. Epstein's estate established a victim compensation fund. By 2021, over 150 claimants had been paid a total exceeding $635 million. While no amount of money undoes abuse, these settlements provided some measure of financial acknowledgment to survivors who had fought for years to be believed and heard.</p>
+          <div class="verdict">Compensation is not justice — but it is recognition. Every survivor who received a settlement had to fight to get there. That fight matters.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DOJ LINK REPEAT AT END -->
+    <div style="background: rgba(192,32,42,0.08); border: 1px solid rgba(192,32,42,0.3); padding: 2rem 2.5rem; margin: 3rem 0; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:1.5rem;">
+      <div>
+        <p style="font-family:'IBM Plex Mono',monospace; font-size:0.65rem; letter-spacing:0.3em; color:var(--red); text-transform:uppercase; margin-bottom:0.5rem;">Read Every Page Yourself</p>
+        <p style="font-family:'Bebas Neue',sans-serif; font-size:1.6rem; letter-spacing:0.04em; color:var(--white);">3.5 Million Pages. Now Public.</p>
+        <p style="font-size:0.9rem; color:var(--accent); opacity:0.8; margin-top:0.4rem;">The DOJ Epstein Library — all released documents, emails, flight logs, FBI files, images and videos.</p>
+      </div>
+      <a href="https://www.justice.gov/epstein" target="_blank" style="display:inline-block; background:var(--red); padding:1rem 2rem; font-family:'IBM Plex Mono',monospace; font-size:0.75rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--white); text-decoration:none; white-space:nowrap;">justice.gov/epstein</a>
+    </div>
+
+    <!-- FINAL STATEMENT -->
+    <div class="final">
+      <h2>THIS IS ABOUT<br><span>THE SURVIVORS.</span><br>NEVER FORGET THAT.</h2>
+      <p>Jeffrey Epstein's story is not about a rich man who fell from grace. It is about children and young women who were exploited, whose voices were suppressed for decades, and who fought — against enormous power — to be believed.</p>
+      <p>Know the facts. Share them. Believe survivors. Push for accountability at every level. The most powerful thing any of us can do is refuse to let cases like this be forgotten or minimized.</p>
+      <p><strong>If you or someone you know has been affected by sexual abuse or trafficking:</strong></p>
+      <a class="hotline" href="https://www.rainn.org" target="_blank">RAINN National Sexual Assault Hotline: 1-800-656-4673</a>
+    </div>
+
+  </main>
+
+  <footer>
+    This page was created to inform and advocate for survivors of abuse. · Sources: U.S. DOJ Epstein Library (justice.gov/epstein), federal court filings, survivor depositions, Miami Herald, NPR, PBS, Associated Press.<br>
+    Jeffrey Epstein (Jan 20, 1953 – Aug 10, 2019) · Convicted sex offender · His crimes were real · His victims were real · Read the files: <a href="https://www.justice.gov/epstein" target="_blank" style="color: var(--red); text-decoration: none;">justice.gov/epstein</a>
+  </footer>
+
+  <script>
+    // Scroll reveal
+    const els = document.querySelectorAll('.fact-item, .acc-card');
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach((e, i) => {
+        if (e.isIntersecting) {
+          setTimeout(() => e.target.classList.add('visible'), i * 80);
+        }
+      });
+    }, { threshold: 0.05 });
+    els.forEach(el => obs.observe(el));
+  </script>
+</body>
+</html>
